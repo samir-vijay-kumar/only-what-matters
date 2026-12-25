@@ -1,0 +1,301 @@
+<!-- Only What Matters: unofficial concept prototype. Author: Samir Vijay Kumar. Not affiliated with or endorsed by Apple. -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Only What Matters · Unofficial concept prototype</title>
+<meta name="author" content="Samir Vijay Kumar">
+<style>
+:root{--blue:#007AFF;--warm:#FF9F0A;--red:#FF3B30;--green:#34C759;--purple:#AF52DE;--teal:#30B0C7;--ink:#000;--label2:rgba(60,60,67,.6);--sep:rgba(60,60,67,.18);--grouped:#F2F2F7;--cell:#fff;
+--spring:cubic-bezier(.34,1.4,.64,1);--ease:cubic-bezier(.22,1,.36,1);--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Inter,"Segoe UI",Roboto,Arial,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{font-family:var(--font);background:#e5e5ea;color:var(--ink);display:flex;align-items:center;justify-content:center;-webkit-font-smoothing:antialiased;letter-spacing:-.01em}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;text-align:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px;border-radius:10px}
+.device{width:390px;height:800px;border-radius:48px;overflow:hidden;position:relative;background:#000;box-shadow:0 0 0 11px #1c1c1e,0 30px 80px rgba(0,0,0,.35)}
+body.full .device{width:100vw;height:100dvh;border-radius:0;box-shadow:none}
+@media (max-width:600px){body{display:block}.device{width:100vw;height:100dvh;border-radius:0;box-shadow:none}}
+.uc{position:absolute;top:0;left:0;right:0;z-index:60;text-align:center;font-size:9.5px;font-weight:600;letter-spacing:.06em;padding:4px 0;color:rgba(255,255,255,.85);background:rgba(0,0,0,.28);pointer-events:none}
+.status{position:absolute;top:18px;left:0;right:0;z-index:55;display:flex;justify-content:space-between;align-items:center;padding:0 30px;font-size:15px;font-weight:600;height:24px;pointer-events:none;color:#fff;transition:color .3s}
+body.lightpage .status{color:#000}
+.status svg{display:block}
+.screen{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .4s var(--ease),transform .4s var(--ease),visibility 0s .4s;overflow:hidden}
+.screen.on{opacity:1;visibility:visible;transition:opacity .4s var(--ease),transform .4s var(--ease)}
+.page{background:var(--grouped);transform:translateX(40px)}
+.page.on{transform:none}
+.scroll{position:absolute;inset:0;overflow-y:auto;padding:54px 0 40px;scrollbar-width:none}
+.scroll::-webkit-scrollbar{display:none}
+/* Lock Screen */
+.wall{position:absolute;inset:0;background:radial-gradient(120% 70% at 20% 10%,#5b6cff 0%,transparent 60%),radial-gradient(90% 60% at 90% 40%,#ff7a59 0%,transparent 60%),radial-gradient(100% 80% at 30% 100%,#1f2a6b 0%,transparent 70%),#2b2f6e}
+.topfade{position:absolute;top:0;left:0;right:0;height:84px;z-index:6;pointer-events:none;background:linear-gradient(#3b3f88 55%,rgba(59,63,136,0))}
+.lockscroll{position:absolute;inset:0;overflow-y:auto;padding:58px 0 90px;scrollbar-width:none}
+.lockscroll.sheeted{padding-bottom:470px}
+.lockscroll::-webkit-scrollbar{display:none}
+.date{color:rgba(255,255,255,.92);text-align:center;font-size:19px;font-weight:600;margin-top:6px}
+.clock{color:rgba(255,255,255,.96);text-align:center;font-size:96px;font-weight:600;letter-spacing:-.03em;line-height:1;margin-top:2px;font-variant-numeric:tabular-nums}
+.sechead{display:flex;align-items:center;justify-content:space-between;color:#fff;font-size:15px;font-weight:700;padding:22px 20px 8px}
+.sechead .dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--warm);margin-right:8px;box-shadow:0 0 0 3px rgba(255,159,10,.3)}
+.sechead small{font-weight:500;color:rgba(255,255,255,.75);font-size:13px}
+.notif{display:flex;gap:11px;align-items:flex-start;margin:0 10px 8px;padding:12px 13px;border-radius:22px;background:rgba(250,250,252,.88);backdrop-filter:blur(30px) saturate(1.6);-webkit-backdrop-filter:blur(30px) saturate(1.6);color:#000;width:calc(100% - 20px);transition:transform .25s var(--spring),opacity .3s}
+.notif:active{transform:scale(.98)}
+.appic{width:38px;height:38px;border-radius:9px;flex:none;display:grid;place-items:center;color:#fff;font-weight:700;font-size:16px}
+.nbody{flex:1;min-width:0}
+.nrow{display:flex;justify-content:space-between;gap:8px;font-size:15px;font-weight:600}
+.nrow time{font-size:13px;font-weight:400;color:var(--label2);white-space:nowrap}
+.ntext{font-size:15px;line-height:1.3;margin-top:1px}
+.why{display:inline-flex;align-items:center;gap:4px;margin-top:6px;font-size:12px;font-weight:600;color:#7a4a00;background:rgba(255,159,10,.18);border-radius:999px;padding:3px 9px}
+.why svg{width:11px;height:11px}
+.fold{display:block;width:calc(100% - 20px);margin:6px 10px 0;padding:14px;border-radius:22px;background:rgba(255,255,255,.22);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);color:#fff;text-align:center;transition:background .3s}
+.fold b{display:block;font-size:16px}
+.fold span{font-size:13px;opacity:.85}
+.peek{overflow:hidden;max-height:0;transition:max-height .55s var(--ease)}
+.peek.open{max-height:900px}
+.stackcard{position:relative;margin:0 10px 8px}
+.stackcard .notif{margin:0;width:100%}
+.stackcard.stacked::after{content:"";position:absolute;left:12px;right:12px;bottom:-6px;height:12px;border-radius:0 0 18px 18px;background:rgba(250,250,252,.55);z-index:-1}
+.aitag{display:inline-flex;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--purple);background:rgba(175,82,222,.12);border-radius:6px;padding:2px 6px;margin-right:4px;vertical-align:1px}
+.lockfoot{position:absolute;left:0;right:0;bottom:0;padding:0 46px 22px;display:flex;justify-content:space-between;align-items:flex-end;z-index:5;pointer-events:none}
+.round{width:50px;height:50px;border-radius:50%;background:rgba(0,0,0,.3);backdrop-filter:blur(20px);display:grid;place-items:center;pointer-events:auto}
+.homebar{position:absolute;bottom:8px;left:50%;width:134px;height:5px;border-radius:3px;background:#fff;transform:translateX(-50%);z-index:58;pointer-events:none;transition:background .3s}
+body.lightpage .homebar{background:#000}
+/* sheet */
+.scrim{position:absolute;inset:0;background:rgba(0,0,0,.32);opacity:0;visibility:hidden;transition:opacity .3s,visibility 0s .3s;z-index:20}
+.scrim.on{opacity:1;visibility:visible;transition:opacity .3s}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:21;background:var(--grouped);border-radius:22px 22px 0 0;padding:8px 0 34px;transform:translateY(105%);transition:transform .45s var(--ease)}
+.sheet.on{transform:none}
+.grab{width:36px;height:5px;border-radius:3px;background:rgba(60,60,67,.3);margin:0 auto 10px}
+.sheet h2{font-size:22px;font-weight:700;padding:4px 20px 2px;letter-spacing:-.02em}
+.sheet .sub{font-size:15px;color:var(--label2);padding:0 20px 12px}
+.group{background:var(--cell);border-radius:12px;margin:0 16px 14px;overflow:hidden}
+.cellrow{display:flex;align-items:center;gap:12px;padding:12px 16px;font-size:16px;min-height:48px;width:100%;position:relative}
+.cellrow+.cellrow::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.cellrow .grow{flex:1}
+.cellrow small{display:block;font-size:13px;color:var(--label2);margin-top:1px}
+.ico{width:30px;height:30px;border-radius:7px;display:grid;place-items:center;color:#fff;flex:none}
+.ico svg{width:17px;height:17px}
+.check{color:var(--blue);font-weight:700;font-size:18px;opacity:0;transition:opacity .2s}
+.cellrow[aria-checked=true] .check{opacity:1}
+.btn{display:block;width:calc(100% - 32px);margin:4px 16px 0;padding:15px;border-radius:14px;background:var(--blue);color:#fff;font-size:17px;font-weight:600;text-align:center;transition:transform .2s var(--spring)}
+.btn:active{transform:scale(.97)}
+.btn.plain{background:transparent;color:var(--blue)}
+/* pages */
+.nav{position:sticky;top:-54px;padding:0 16px;display:flex;align-items:center;justify-content:space-between;height:44px;color:var(--blue);font-size:17px}
+.nav button{display:flex;align-items:center;gap:2px;color:var(--blue)}
+.large{font-size:34px;font-weight:700;letter-spacing:-.025em;padding:2px 20px 2px}
+.lede{font-size:15px;color:var(--label2);padding:0 20px 16px}
+.cap{font-size:13px;color:var(--label2);text-transform:uppercase;letter-spacing:.02em;padding:6px 32px 6px}
+.foot{font-size:13px;color:var(--label2);padding:0 32px 14px;line-height:1.35}
+.sumline{display:block;width:100%;padding:13px 16px;position:relative}
+.sumline+.sumline::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--sep)}
+.sumline p{font-size:16px;line-height:1.35}
+.src{display:inline-flex;align-items:center;gap:3px;margin-top:6px;font-size:13px;font-weight:600;color:var(--blue)}
+.src .chev{transition:transform .3s var(--ease)}
+.sumline[aria-expanded=true] .chev{transform:rotate(90deg)}
+.receipts{overflow:hidden;max-height:0;transition:max-height .45s var(--ease)}
+.sumline[aria-expanded=true]+.receipts{max-height:400px}
+.bubble{margin:0 16px 8px 30px;padding:8px 12px;border-radius:16px;background:#E9E9EB;font-size:14px;line-height:1.3;position:relative}
+.bubble b{display:block;font-size:12px;color:var(--label2);font-weight:600;margin-bottom:1px}
+.bubble mark{background:rgba(175,82,222,.18);border-radius:3px;padding:0 2px}
+.unsure{background:rgba(255,159,10,.08)}
+.unsure .flag{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#a05a00;background:rgba(255,159,10,.2);border-radius:6px;padding:2px 7px;margin-bottom:5px}
+.fb{display:flex;gap:10px;padding:0 16px 14px}
+.fb button{flex:1;background:var(--cell);border-radius:12px;padding:12px;font-size:16px;font-weight:600;color:var(--blue);text-align:center;transition:background .2s,color .2s}
+.fb button[aria-pressed=true]{background:var(--blue);color:#fff}
+.badge{min-width:26px;padding:2px 8px;border-radius:999px;background:rgba(118,118,128,.14);font-size:13px;font-weight:600;color:var(--label2);text-align:center}
+.hero{margin:4px 16px 16px;padding:20px;border-radius:16px;background:var(--cell)}
+.hero .big{font-size:46px;font-weight:700;letter-spacing:-.03em;display:flex;align-items:baseline;gap:10px;font-variant-numeric:tabular-nums}
+.hero .big em{font-style:normal;color:var(--warm)}
+.hero .big i{font-style:normal;font-size:26px;color:var(--label2)}
+.hero p{font-size:15px;color:var(--label2)}
+.meter{height:8px;border-radius:4px;background:rgba(118,118,128,.14);margin-top:8px;overflow:hidden}
+.meter i{display:block;height:100%;border-radius:4px;background:var(--blue);width:0;transition:width .9s var(--ease)}
+.pill{display:inline-block;margin-top:8px;font-size:13px;font-weight:600;color:var(--blue);background:rgba(0,122,255,.1);border-radius:999px;padding:5px 11px;transition:background .2s,color .2s}
+.pill[aria-pressed=true]{background:var(--green);color:#fff}
+.toast{position:absolute;left:50%;top:58px;transform:translate(-50%,-20px);z-index:70;background:rgba(30,30,32,.92);color:#fff;font-size:14px;font-weight:600;padding:10px 16px;border-radius:999px;opacity:0;transition:opacity .3s,transform .35s var(--spring);pointer-events:none;white-space:nowrap}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+.gone{animation:fold .5s var(--ease) forwards}
+@keyframes fold{to{opacity:0;transform:translateY(30px) scale(.92);height:0;margin:0;padding:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<div class="device" id="device">
+  <div class="uc">UNOFFICIAL CONCEPT · NOT AFFILIATED WITH APPLE</div>
+  <div class="status" aria-hidden="true"><span>9:41</span><span style="display:flex;gap:6px;align-items:center"><svg width="18" height="11" viewBox="0 0 18 11" fill="currentColor"><rect x="0" y="7" width="3" height="4" rx="1"/><rect x="5" y="5" width="3" height="6" rx="1"/><rect x="10" y="2.5" width="3" height="8.5" rx="1"/><rect x="15" y="0" width="3" height="11" rx="1"/></svg><svg width="26" height="12" viewBox="0 0 26 12" fill="none"><rect x=".5" y=".5" width="22" height="11" rx="3" stroke="currentColor" opacity=".4"/><rect x="2" y="2" width="17" height="8" rx="2" fill="currentColor"/><rect x="24" y="4" width="1.5" height="4" rx=".7" fill="currentColor" opacity=".5"/></svg></span></div>
+
+  <!-- 1 Lock Screen -->
+  <section class="screen" id="lock" aria-label="Lock Screen">
+    <div class="wall"></div>
+    <div class="topfade" aria-hidden="true"></div>
+    <div class="lockscroll" id="lockscroll">
+      <p class="date">Thursday, 25 December</p>
+      <p class="clock">9:41</p>
+      <div class="sechead"><span><span class="dot"></span>Needs you · 3</span><small>Sorted on this iPhone</small></div>
+      <div id="needs">
+        <div class="notif" data-n="mom"><div class="appic" style="background:var(--green)" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.6a1 1 0 0 1-.25 1z"/></svg></div>
+          <div class="nbody"><div class="nrow"><span>Amma</span><time>2m ago</time></div><p class="ntext">2 missed calls. "Call me when you're free."</p><button class="why" data-why="mom">★ Favourite · why?</button></div></div>
+        <div class="notif" data-n="school"><div class="appic" style="background:var(--blue)" aria-hidden="true">S</div>
+          <div class="nbody"><div class="nrow"><span>Greenfield School</span><time>8m ago</time></div><p class="ntext">Early pickup today at 2:00 PM. School closes early for the annual day rehearsal.</p><button class="why" data-why="school">⏱ Today, 2 PM · why?</button></div></div>
+        <div class="notif" data-n="otp"><div class="appic" style="background:#5856D6" aria-hidden="true">Q</div>
+          <div class="nbody"><div class="nrow"><span>QuickCart</span><time>now</time></div><p class="ntext">Your parcel is arriving. Share code <b>4821</b> with the delivery partner.</p><button class="why" data-why="otp">🔑 Code · expires in 15 min · why?</button></div></div>
+      </div>
+      <button class="fold" id="fold" aria-expanded="false" aria-controls="peek"><b>Everything else · <span id="restCount">142</span></b><span id="foldSub">Folded into your 6 PM digest · tap to peek</span></button>
+      <div class="peek" id="peek">
+        <div class="sechead" style="padding-top:16px"><span>Folded for later</span><small>Long-press to quieten</small></div>
+        <div class="stackcard stacked"><button class="notif" data-go="3" data-press="class"><div class="appic" style="background:#25a35a" aria-hidden="true">C</div>
+          <div class="nbody"><div class="nrow"><span>Class 2B Parents</span><time>38 new</time></div><p class="ntext"><span class="aitag">✦ AI summary</span>Annual day moves to Saturday, 10 AM. Bring a white T-shirt.</p></div></button></div>
+        <div class="stackcard stacked" id="dealsCard"><button class="notif" data-press="deals" id="dealsBtn"><div class="appic" style="background:var(--red)" aria-hidden="true">%</div>
+          <div class="nbody"><div class="nrow"><span>DealsDaily</span><time>86 today</time></div><p class="ntext">Flash sale! 70% off ends tonight. Don't miss out…</p></div></button></div>
+        <div class="stackcard stacked"><div class="notif"><div class="appic" style="background:#4A154B" aria-hidden="true">#</div>
+          <div class="nbody"><div class="nrow"><span>Work chat</span><time>12 new</time></div><p class="ntext">3 threads, no mentions of you.</p></div></div></div>
+        <div class="stackcard"><div class="notif"><div class="appic" style="background:#8E8E93" aria-hidden="true">N</div>
+          <div class="nbody"><div class="nrow"><span>News</span><time>18 new</time></div><p class="ntext">Top stories are waiting in your digest.</p></div></div></div>
+        <button class="fold" data-go="5" style="margin-top:4px"><b>Open the 6 PM digest now</b><span>One calm list, one line per app</span></button>
+      </div>
+    </div>
+    <div class="lockfoot" aria-hidden="true"><span class="round"><svg width="20" height="20" viewBox="0 0 24 24" fill="#fff"><path d="M9 2h6l-1 7h3l-6 13 1-9H8z"/></svg></span><span class="round"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><rect x="3" y="6" width="18" height="14" rx="3"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg></span></div>
+    <div class="scrim" id="scrim"></div>
+    <!-- 2 Why sheet -->
+    <div class="sheet" id="whySheet" role="dialog" aria-modal="true" aria-labelledby="whyH">
+      <div class="grab"></div>
+      <h2 id="whyH">Why this is in Needs you</h2>
+      <p class="sub" id="whySub">Greenfield School · Early pickup today at 2:00 PM</p>
+      <div class="group" id="whyList"></div>
+      <p class="foot">Sorting happens on your iPhone. Nothing is hidden: everything else stays in your digest.</p>
+      <button class="btn" data-close>Keep in Needs you</button>
+      <button class="btn plain" id="demote">Not important, move to digest</button>
+    </div>
+    <!-- 4 Quieten sheet -->
+    <div class="sheet" id="quietSheet" role="dialog" aria-modal="true" aria-labelledby="qH">
+      <div class="grab"></div>
+      <h2 id="qH">DealsDaily sent 86 today</h2>
+      <p class="sub">Choose how it reaches you. You can change this any time.</p>
+      <div class="group" role="radiogroup" aria-label="DealsDaily notifications" id="quietOpts">
+        <button class="cellrow" role="radio" aria-checked="false" data-q="fewer"><span class="ico" style="background:var(--teal)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14"/></svg></span><span class="grow">Fewer like this<small>Only orders and price drops you saved</small></span><span class="check">✓</span></button>
+        <button class="cellrow" role="radio" aria-checked="true" data-q="digest"><span class="ico" style="background:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8 9h8M8 13h8M8 17h5"/></svg></span><span class="grow">Digest only<small>Once a day at 6 PM, never on the Lock Screen</small></span><span class="check">✓</span></button>
+        <button class="cellrow" role="radio" aria-checked="false" data-q="mute"><span class="ico" style="background:#5856D6"><svg viewBox="0 0 24 24" fill="#fff"><path d="M14 3a8 8 0 1 0 7 11.5A7 7 0 0 1 14 3z"/></svg></span><span class="grow">Mute for today<small>Back to normal tomorrow morning</small></span><span class="check">✓</span></button>
+        <button class="cellrow" role="radio" aria-checked="false" data-q="off"><span class="ico" style="background:var(--red)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span><span class="grow">Turn off<small>No notifications from DealsDaily</small></span><span class="check">✓</span></button>
+      </div>
+      <button class="btn" id="quietDone">Done</button>
+    </div>
+  </section>
+
+  <!-- 3 Summary with receipts -->
+  <section class="screen page" id="summary" aria-label="AI summary with sources">
+    <div class="scroll">
+      <div class="nav"><button data-back aria-label="Back to Lock Screen"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 2 2 10l8 8"/></svg>Back</button><span style="font-weight:600;color:#000">Class 2B Parents</span><span style="width:50px"></span></div>
+      <h1 class="large" style="font-size:28px;padding-top:6px">38 messages, in 3 lines</h1>
+      <p class="lede"><span class="aitag">✦ AI summary</span> Each line shows the messages it came from. Tap to check.</p>
+      <div class="group" id="sumGroup">
+        <button class="sumline" aria-expanded="true"><p>Annual day moves to <b>Saturday, 10 AM</b>.</p><span class="src">From 4 messages <span class="chev">›</span></span></button>
+        <div class="receipts"><div class="bubble"><b>Ms. Rao (class teacher) · 8:02 AM</b><mark>Annual day is now on Saturday at 10 AM</mark>, not Friday. Please plan accordingly.</div><div class="bubble"><b>Priya · 8:10 AM</b>Confirmed with the office 👍 <mark>Sat 10 AM.</mark></div></div>
+        <button class="sumline" aria-expanded="false"><p>Children need a <b>plain white T-shirt</b> for the dance.</p><span class="src">From 3 messages <span class="chev">›</span></span></button>
+        <div class="receipts"><div class="bubble"><b>Ms. Rao (class teacher) · 8:05 AM</b>For the dance, <mark>a plain white T-shirt</mark> and blue shorts or skirt.</div><div class="bubble"><b>Farah · 8:31 AM</b>Does it need to be plain? <mark>Ms. Rao said plain</mark>, no prints.</div></div>
+        <button class="sumline unsure" aria-expanded="false"><span class="flag">? Not sure · check this</span><p>The term fee due date <b>may have moved</b> to 5 January.</p><span class="src">From 2 messages that disagree <span class="chev">›</span></span></button>
+        <div class="receipts"><div class="bubble"><b>Vikram · 9:12 AM</b>I heard <mark>fees are due on the 5th</mark> now?</div><div class="bubble"><b>Anjali · 9:20 AM</b><mark>Not sure.</mark> The circular still says 31 Dec.</div></div>
+      </div>
+      <p class="foot">The summary is written on your iPhone and can be wrong. When messages disagree, it says so instead of picking one.</p>
+      <p class="cap">Was this summary right?</p>
+      <div class="fb"><button aria-pressed="false" data-fb="yes">Yes</button><button aria-pressed="false" data-fb="no">Not quite</button></div>
+      <button class="btn plain" data-toast="Opens the group chat in the app">Open all 38 messages</button>
+    </div>
+  </section>
+
+  <!-- 5 Digest -->
+  <section class="screen page" id="digest" aria-label="Evening digest">
+    <div class="scroll">
+      <div class="nav"><button data-back aria-label="Back to Lock Screen"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 2 2 10l8 8"/></svg>Back</button><span></span><button data-go="6">This week</button></div>
+      <h1 class="large">Your 6 PM digest</h1>
+      <p class="lede"><span id="digCount">142</span> notifications from 9 apps. Nothing urgent.</p>
+      <div class="group" id="digList">
+        <button class="cellrow" data-go="3"><span class="appic" style="background:#25a35a;width:34px;height:34px;font-size:14px">C</span><span class="grow"><b style="font-weight:600">Class 2B Parents</b><small><span class="aitag">✦ AI</span>Annual day moves to Sat, 10 AM. White T-shirt.</small></span><span class="badge">38</span></button>
+        <div class="cellrow"><span class="appic" style="background:#4A154B;width:34px;height:34px;font-size:14px">#</span><span class="grow"><b style="font-weight:600">Work chat</b><small>3 threads, no mentions of you.</small></span><span class="badge">12</span></div>
+        <div class="cellrow"><span class="appic" style="background:#0A84FF;width:34px;height:34px;font-size:14px">₹</span><span class="grow"><b style="font-weight:600">Bank</b><small>2 payments, both ones you expected.</small></span><span class="badge">2</span></div>
+        <div class="cellrow"><span class="appic" style="background:#8E8E93;width:34px;height:34px;font-size:14px">N</span><span class="grow"><b style="font-weight:600">News</b><small>Top 3 stories of the day.</small></span><span class="badge">18</span></div>
+        <div class="cellrow" id="dealsDigest"><span class="appic" style="background:var(--red);width:34px;height:34px;font-size:14px">%</span><span class="grow"><b style="font-weight:600">Shopping · 4 apps</b><small>Offers, and one order update.</small></span><span class="badge">72</span></div>
+      </div>
+      <p class="foot">Times and apps are yours to choose. Favourites and anything time-sensitive still come through right away.</p>
+      <button class="btn" id="clearAll">Clear all</button>
+      <button class="btn plain" data-go="6">See your week</button>
+    </div>
+  </section>
+
+  <!-- 6 Weekly look-back -->
+  <section class="screen page" id="week" aria-label="Weekly look-back">
+    <div class="scroll">
+      <div class="nav"><button data-go="5" aria-label="Back to digest"><svg width="12" height="20" viewBox="0 0 12 20" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M10 2 2 10l8 8"/></svg>Digest</button><span></span><button data-go="1">Done</button></div>
+      <h1 class="large">This week</h1>
+      <div class="hero"><div class="big"><span id="wkAll">1,040</span><i>→</i><em id="wkNeed">31</em></div><p>notifications arrived · notifications needed you</p></div>
+      <p class="cap">Noisiest this week</p>
+      <div class="group">
+        <div class="cellrow" style="display:block"><div style="display:flex;justify-content:space-between"><b style="font-weight:600">Shopping apps</b><span class="badge">610</span></div><div class="meter"><i data-w="88"></i></div><button class="pill" aria-pressed="false" data-apply>Digest only</button></div>
+        <div class="cellrow" style="display:block"><div style="display:flex;justify-content:space-between"><b style="font-weight:600">Apartment society group</b><span class="badge">180</span></div><div class="meter"><i data-w="28"></i></div><button class="pill" aria-pressed="false" data-apply>Only when I'm mentioned</button></div>
+        <div class="cellrow" style="display:block"><div style="display:flex;justify-content:space-between"><b style="font-weight:600">News</b><span class="badge">95</span></div><div class="meter"><i data-w="15"></i></div><button class="pill" aria-pressed="false" data-apply>One morning brief</button></div>
+      </div>
+      <p class="foot">Nothing changes until you tap. Next week's estimate: about <b id="est">1,040</b> notifications.</p>
+      <button class="btn" id="applyAll">Apply all 3</button>
+    </div>
+  </section>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <div class="homebar"></div>
+</div>
+<script>
+/* Only What Matters · prototype logic. Author: Samir Vijay Kumar. Unofficial concept. */
+(function(){
+const P=new URLSearchParams(location.search);
+if(P.get('embed')==='1'||P.get('full')==='1')document.body.classList.add('full');
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let view=0,dealsMode=null;const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const scr={1:'lock',2:'lock',3:'summary',4:'lock',5:'digest',6:'week'};
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(el._t);el._t=setTimeout(()=>el.classList.remove('on'),2300)}
+function sheet(id){['whySheet','quietSheet'].forEach(s=>$('#'+s).classList.toggle('on',s===id));$('#scrim').classList.toggle('on',!!id);$('#lockscroll').classList.toggle('sheeted',id==='quietSheet');if(id)$('#'+id).setAttribute('tabindex','-1')}
+function peek(open){$('#peek').classList.toggle('open',open);$('#fold').setAttribute('aria-expanded',open);$('#foldSub').textContent=open?'Tap to fold again':'Folded into your 6 PM digest · tap to peek'}
+const whys={
+ mom:['Amma · 2 missed calls',[['★','#FF9F0A','From a Favourite','You marked Amma as a Favourite'],['↻','#34C759','Called twice in 5 minutes','Repeated calls always come through']]],
+ school:['Greenfield School · Early pickup today at 2:00 PM',[['⏱','#FF9F0A','Mentions a time today','2:00 PM is 4 hours away'],['✓','#007AFF','You usually open it within 5 min','Based on the last 30 days']]],
+ otp:['QuickCart · Delivery code 4821',[['🔑','#5856D6','Contains a one-time code','Codes expire, so they never wait'],['⏱','#FF9F0A','Delivery arriving now','Moves to the digest after delivery']]]};
+let whyKey='school';
+function openWhy(k){whyKey=k;const w=whys[k];$('#whySub').textContent=w[0];$('#whyList').innerHTML=w[1].map(r=>`<div class="cellrow"><span class="ico" style="background:${r[1]}">${r[0]}</span><span class="grow">${r[2]}<small>${r[3]}</small></span></div>`).join('')+`<div class="cellrow"><span class="ico" style="background:#8E8E93">🔒</span><span class="grow">Sorted on your iPhone<small>Your messages are not sent anywhere to be sorted</small></span></div>`}
+function go(n,opts){n=+n||1;const id=scr[n];
+ $$('.screen').forEach(s=>s.classList.toggle('on',s.id===id));
+ document.body.classList.toggle('lightpage',id!=='lock');
+ if(n===1){sheet(null)}
+ if(n===2){peek(false);openWhy((opts&&opts.why)||'school');sheet('whySheet')}
+ if(n===4){peek(true);sheet('quietSheet');setTimeout(()=>{const c=$('#dealsCard');$('#lockscroll').scrollTo({top:c.offsetTop-190,behavior:reduce?"auto":"smooth"})},620)}
+ if(n!==2&&n!==4)sheet(null);
+ if(n===6){$$('.meter i').forEach(i=>{i.style.width=0;requestAnimationFrame(()=>requestAnimationFrame(()=>i.style.width=i.dataset.w+'%'))})}
+ if(n===3||n===5||n===6){const sc=$('#'+id+' .scroll');sc.scrollTop=0}
+ view=n;try{if(parent!==window)parent.postMessage({owm:'step',step:n},location.origin)}catch(e){}}
+/* events */
+$('#fold').onclick=()=>peek(!$('#peek').classList.contains('open'));
+$$('[data-why]').forEach(b=>b.onclick=e=>{e.stopPropagation();go(2,{why:b.dataset.why})});
+$('#scrim').onclick=()=>go(1);
+$$('[data-close]').forEach(b=>b.onclick=()=>go(1));
+$('#demote').onclick=()=>{const k=whyKey;go(1);const el=$(`[data-n="${k}"]`);if(!el)return;setTimeout(()=>{el.classList.add('gone');const c=$('#restCount');c.textContent=+c.textContent+1;$('.sechead span').lastChild.textContent='Needs you · '+$$('#needs .notif:not(.gone)').length;toast('Moved to your digest. Noted for next time.')},380)};
+/* long-press (and tap) to quieten */
+const deals=$('#dealsBtn');let lp;
+deals.addEventListener('pointerdown',()=>{lp=setTimeout(()=>{lp=null;go(4)},450)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>deals.addEventListener(ev,()=>{if(lp){clearTimeout(lp);if(ev==='pointerup')go(4);lp=null}}));
+deals.addEventListener('contextmenu',e=>e.preventDefault());
+deals.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go(4)}});
+$('#quietOpts').addEventListener('click',e=>{const b=e.target.closest('[role=radio]');if(!b)return;$$('#quietOpts [role=radio]').forEach(x=>x.setAttribute('aria-checked',x===b))});
+$('#quietDone').onclick=()=>{dealsMode=$('#quietOpts [aria-checked=true]').dataset.q;go(1);peek(true);
+ const msg={fewer:'Fewer like this from DealsDaily',digest:'DealsDaily: digest only, at 6 PM',mute:'DealsDaily muted until tomorrow',off:'DealsDaily notifications off'}[dealsMode];
+ setTimeout(()=>{$('#dealsCard').classList.add('gone');toast(msg)},350)};
+$$('.sumline').forEach(b=>b.onclick=()=>b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true'));
+$$('[data-fb]').forEach(b=>b.onclick=()=>{$$('[data-fb]').forEach(x=>x.setAttribute('aria-pressed',x===b));toast(b.dataset.fb==='yes'?'Thanks. Summaries stay on for this group.':'Thanks. Showing full messages for this group.')});
+$('#clearAll').onclick=()=>{$$('#digList .cellrow').forEach((r,i)=>setTimeout(()=>r.classList.add('gone'),i*70));$('#digCount').textContent='0';toast('All clear. Enjoy your evening.')};
+const est=()=>{const on=$$('[data-apply][aria-pressed=true]').length;const cut=[0,560,720,800][on];$('#est').textContent=(1040-cut).toLocaleString('en-IN')};
+$$('[data-apply]').forEach(b=>b.onclick=()=>{b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');est()});
+$('#applyAll').onclick=()=>{$$('[data-apply]').forEach(b=>b.setAttribute('aria-pressed','true'));est();toast('Done. A calmer week ahead.')};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-go],[data-back],[data-toast]');if(!b)return;if(b.dataset.toast)toast(b.dataset.toast);if(b.hasAttribute('data-back'))go(1);else if(b.dataset.go)go(b.dataset.go)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&(view===2||view===4))go(1)});
+addEventListener('message',e=>{if(e.origin!==location.origin)return;if(e.data&&e.data.owm==='go')go(e.data.step)});
+go(+(P.get('view')||1));
+})();
+</script>
+</body>
+</html>

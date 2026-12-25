@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<!--
+  Only What Matters · showcase page
+  Author: Samir Vijay Kumar
+  © 2026 Samir Vijay Kumar. All rights reserved.
+  Unofficial concept. Not affiliated with, or endorsed by, Apple.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Only What Matters · an unofficial iPhone notifications concept by Samir Vijay Kumar</title>
+<meta name="description" content="A calmer iPhone Lock Screen: the few alerts that need you on top, a daily digest for the rest, and AI summaries you can check. Unofficial concept by Samir Vijay Kumar, not affiliated with Apple.">
+<meta name="author" content="Samir Vijay Kumar">
+<meta property="og:title" content="Only What Matters">
+<meta property="og:description" content="An unofficial iPhone notifications concept by Samir Vijay Kumar.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#FAF7F2">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%2329292B'/%3E%3Ctext x='16' y='23.5' text-anchor='middle' font-family='Georgia,Times New Roman,serif' font-size='22' font-weight='700' fill='%23FAF7F2'%3ES%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Montserrat:wght@400;500;600;700&display=swap">
+<style>
+:root{--paper:#FAF7F2;--sand:#F2ECE3;--ink:#29292B;--muted:#6B645C;--line:#D9CFC1;--accent:#E0245E;--serif:"Fraunces",Georgia,serif;--sans:"Montserrat",system-ui,sans-serif}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+a{color:inherit}img{max-width:100%;height:auto;display:block}
+.skip{position:absolute;left:-999px}.skip:focus{left:12px;top:12px;background:#fff;padding:8px;z-index:99}
+header.top{position:sticky;top:0;z-index:10;background:rgba(250,247,242,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.top-in{max-width:1180px;margin:0 auto;padding:12px 24px;display:flex;align-items:center;gap:24px}
+.brand{font-family:var(--serif);font-size:19px;text-decoration:none}
+.top nav{display:flex;gap:20px;margin-left:auto;font-size:14px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted)}.top nav a:hover{color:var(--ink)}
+.cta{background:var(--ink);color:var(--paper);text-decoration:none;padding:8px 16px;border-radius:999px;font-size:14px;font-weight:600;white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+.hero{display:grid;grid-template-columns:1fr 430px;gap:56px;align-items:center;padding:56px 24px 72px}
+.pills{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px}
+.pills span{border:1px solid var(--line);border-radius:999px;padding:3px 12px;font-size:13px;color:var(--muted);background:#fff}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(40px,6vw,68px);line-height:1.02;margin:0 0 18px;letter-spacing:-.01em}
+.promise{font-size:20px;line-height:1.5;margin:0 0 18px;max-width:34em}
+.unoff{font-size:13px;color:var(--muted);border-left:3px solid var(--line);padding-left:12px;margin:0 0 10px}
+.role{font-size:14px;color:var(--muted);margin:0 0 28px}
+.tour h2{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 10px}
+.tour ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:520px}
+.tour button{width:100%;text-align:left;display:flex;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;font:inherit;cursor:pointer;color:var(--ink)}
+.tour button:hover,.tour button[aria-current="true"]{border-color:var(--ink)}
+.tour button b{font-family:var(--serif);font-size:20px;width:22px}
+.tour button span{display:block;font-size:13px;color:var(--muted)}
+.tour .row2{display:flex;gap:16px;margin-top:14px;font-size:14px;font-weight:600}
+.tour .row2 button{all:unset;cursor:pointer;text-decoration:underline}
+.stage{position:relative;justify-self:center}
+.phone{width:410px;height:820px;border-radius:52px;background:#1d1d1f;padding:12px;box-shadow:0 30px 60px -20px rgba(41,41,43,.45)}
+.phone iframe{width:100%;height:100%;border:0;border-radius:42px;background:#2b2f6e}
+.poster{display:none}
+.sec{padding:72px 0;border-top:1px solid var(--line)}
+.kicker{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin:0 0 8px;font-weight:600}
+h2.st{font-family:var(--serif);font-weight:600;font-size:clamp(28px,3.6vw,42px);line-height:1.15;margin:0 0 24px;max-width:22em}
+.lead{font-size:18px;max-width:40em}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:32px 0}
+.stat{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
+.stat b{font-family:var(--serif);font-size:30px;display:block;line-height:1.1;margin-bottom:8px}
+.stat p{margin:0;font-size:14px;color:var(--muted)}
+.src{font-size:13px;color:var(--muted)}.src a{color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:24px}
+.card h3{font-family:var(--serif);font-weight:600;font-size:22px;margin:0 0 6px}
+.card .sub{color:var(--muted);font-size:14px;margin:0 0 12px}
+.card ul{margin:0;padding-left:18px}.card li{margin:4px 0}
+.ps{font-family:var(--serif);font-size:clamp(22px,2.6vw,30px);line-height:1.35;margin:0 0 28px;max-width:30em}
+.hmw{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;counter-reset:h}
+.hmw div{border-top:2px solid var(--ink);padding-top:12px}
+.hmw div::before{counter-increment:h;content:"How might we · " counter(h);display:block;font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);margin-bottom:6px;font-weight:600}
+.feat{display:grid;grid-template-columns:280px 1fr;gap:48px;align-items:center;padding:28px 0}
+.feat+.feat{border-top:1px dashed var(--line)}
+.feat img{border-radius:28px;border:1px solid var(--line);box-shadow:0 18px 40px -24px rgba(41,41,43,.5)}
+.feat h3{font-family:var(--serif);font-weight:600;font-size:26px;margin:0 0 10px}
+.feat .num{font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.08em}
+.feat p{margin:0 0 10px;max-width:34em}
+.feat .why{font-size:14px;color:var(--muted);border-left:3px solid var(--accent);padding-left:12px}
+.shots{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
+.shots figure{margin:0}.shots img{border-radius:18px;border:1px solid var(--line)}
+.shots figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.wide{margin-top:28px;border-radius:12px;border:1px solid var(--line)}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:28px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:18px}
+.steps b{display:block;font-family:var(--serif);font-size:19px;margin-bottom:4px}
+.steps p{margin:0;font-size:14px;color:var(--muted)}
+.ai{font-size:14px;color:var(--muted)}
+details{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-top:16px}
+summary{cursor:pointer;font-weight:600}
+footer{background:var(--ink);color:var(--paper);padding:56px 0 40px;margin-top:40px}
+footer .closing{font-family:var(--serif);font-size:clamp(26px,3.4vw,38px);margin:0 0 24px}
+footer .links{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:32px}
+footer .links a{border:1px solid rgba(250,247,242,.4);border-radius:999px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px}
+footer .links a:first-child{background:var(--paper);color:var(--ink)}
+footer small{display:block;color:rgba(250,247,242,.65);font-size:13px;margin-top:4px}
+@media(max-width:1020px){.hero{grid-template-columns:1fr}.stage{justify-self:start}.shots{grid-template-columns:repeat(3,1fr)}.top nav{display:none}.top .cta{margin-left:auto}}
+@media(max-width:700px){
+  .hero{padding:32px 20px 48px;gap:28px}.wrap{padding:0 20px}
+  .phone,.tour{display:none}
+  .poster{display:block;position:relative;border-radius:24px;overflow:hidden;border:1px solid var(--line)}
+  .poster img{filter:blur(1.5px) brightness(.92)}
+  .poster a{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-decoration:none;background:rgba(250,247,242,.35)}
+  .poster a b{background:var(--ink);color:var(--paper);padding:14px 26px;border-radius:999px;font-size:16px}
+  .poster a span{font-size:13px;font-weight:600;background:rgba(250,247,242,.9);padding:2px 10px;border-radius:99px}
+  .stats,.grid2,.hmw,.steps{grid-template-columns:1fr}
+  .feat{grid-template-columns:1fr;gap:16px}.feat img{max-width:260px}
+  .shots{grid-template-columns:repeat(2,1fr)}
+  .sec{padding:52px 0}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="top-in">
+  <a class="brand" href="#prototype">Samir Vijay Kumar</a>
+  <nav aria-label="Page"><a href="#prototype">Prototype</a><a href="#why">Story</a><a href="#solution">Solution</a><a href="#process">Process</a><a href="#next">Next</a></nav>
+  <a class="cta" href="#contact">Let's talk</a>
+</div></header>
+
+<main id="main">
+<section class="hero wrap" id="prototype" aria-labelledby="t">
+  <div>
+    <div class="pills"><span>Product design</span><span>Mobile OS</span><span>Working prototype</span></div>
+    <h1 id="t">Only What Matters</h1>
+    <p class="promise">Your Lock Screen shows the three alerts that need you. The other 142 wait for one calm digest. Every AI summary shows the messages behind it.</p>
+    <p class="unoff">An unofficial concept for iPhone. Not affiliated with or endorsed by Apple. No Apple logos, wallpapers or brand assets are used; the interface follows Apple's public Human Interface Guidelines. People and apps in the prototype are fictional.</p>
+    <p class="role">Concept, design and prototype by Samir Vijay Kumar · Dec 2026</p>
+    <div class="tour">
+      <h2>Try it in 5 steps</h2>
+      <ol>
+        <li><button data-step="1"><b>1</b><div>See what needs you<span>Three alerts on top, 142 folded into one line</span></div></button></li>
+        <li><button data-step="2"><b>2</b><div>Ask why<span>Every alert says why it's there, and one tap corrects it</span></div></button></li>
+        <li><button data-step="3"><b>3</b><div>Check the summary<span>Each line opens the messages it came from</span></div></button></li>
+        <li><button data-step="4"><b>4</b><div>Quieten a noisy app<span>Straight from the alert, no trip to Settings</span></div></button></li>
+        <li><button data-step="6"><b>5</b><div>Look back on your week<span>1,040 arrived, 31 needed you</span></div></button></li>
+      </ol>
+      <div class="row2"><button data-step="1">Start over</button><a href="app/">Open full screen ↗</a></div>
+    </div>
+  </div>
+  <div class="stage">
+    <div class="phone"><iframe id="proto" src="app/?embed=1" title="Only What Matters prototype" loading="lazy"></iframe></div>
+    <div class="poster"><img src="assets/screens/01-needs-you.jpg" alt="" width="390" height="800"><a href="app/"><b>View prototype</b><span>Opens full screen</span></a></div>
+  </div>
+</section>
+
+<div class="wrap">
+<section class="sec" id="why" aria-labelledby="why-h">
+  <p class="kicker">Why it matters</p>
+  <h2 class="st" id="why-h">The alert that matters looks exactly like the 140 that don't.</h2>
+  <p class="lead">Picture Meera on a Thursday in Pune. She's a product manager and a mother. By 9 AM her phone has stacked up school group chatter, sale alerts, work pings and the news. Somewhere in that pile is a message from the school: pickup is at 2 PM today, not 4.</p>
+  <p class="lead">She tried the AI summaries. One got a detail wrong, so she turned them off. She knows Focus modes exist, but setting one up feels like a weekend project. So she does what most of us do. She checks her phone all day, and still misses things.</p>
+  <div class="stats">
+    <div class="stat"><b>Jan 2025</b><p>Apple paused AI summaries for news apps after summaries got headlines wrong.</p></div>
+    <div class="stat"><b>iOS 26</b><p>Summaries came back with warnings, and reviewers still told readers to turn them off.</p></div>
+    <div class="stat"><b>Next</b><p>Apple is reported to be reworking notifications in a future iOS update. The problem is still open.</p></div>
+  </div>
+  <p class="src">Sources: <a href="https://www.macrumors.com/2025/01/16/ios-18-3-news-notifications-removed/" rel="noopener">MacRumors, Jan 2025</a> · <a href="https://9to5mac.com/2025/10/27/ios-26-brought-back-a-controversial-ai-feature-heres-whats-new/" rel="noopener">9to5Mac, Oct 2025</a> · <a href="https://www.techradar.com/phones/ai-is-making-phones-smarter-but-notifications-are-more-broken-than-ever" rel="noopener">TechRadar</a> · <a href="https://www.phonearena.com/news/apple-to-revamp-iphone-notification-system-next-year_id185165" rel="noopener">PhoneArena</a></p>
+</section>
+
+<section class="sec" id="who" aria-labelledby="who-h">
+  <p class="kicker">The user and the problem</p>
+  <h2 class="st" id="who-h">I designed for the busy person who gave up on sorting her alerts.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Meera, 36</h3><p class="sub">Product manager and parent · Pune · about 150 alerts a day</p><ul><li>Six group chats, work chat, shopping, bank and news apps</li><li>Two or three alerts a day really need her</li><li>Turned off AI summaries after one got a detail wrong</li><li>Has never set up a Focus mode</li></ul></div>
+    <div class="card"><h3>Why the Lock Screen</h3><p class="sub">The one place everyone looks, many times a day</p><ul><li>Every alert lands there first, before any app opens</li><li>Small changes there help every app at once</li><li>Fixing it there needs no setup from the user</li></ul></div>
+  </div>
+  <p class="ps" style="margin-top:40px">“iPhone users get more alerts than they can read, and AI summaries they can't fully trust. So the few that matter get lost in the noise.”</p>
+  <div class="hmw">
+    <div>Show, in one glance on the Lock Screen, the few alerts that matter right now?</div>
+    <div>Make an AI summary show what it's based on, so people can trust it or check it?</div>
+    <div>Let people quieten a noisy app or group in one step, from the alert itself?</div>
+    <div>Help people see their week of alerts, and calm it with one tap?</div>
+  </div>
+</section>
+
+<section class="sec" id="solution" aria-labelledby="sol-h">
+  <p class="kicker">The solution</p>
+  <h2 class="st" id="sol-h">Nothing is hidden. The noise just waits its turn.</h2>
+  <div class="feat"><img src="assets/screens/01-needs-you.jpg" alt="Lock Screen with three alerts under Needs you: two missed calls from Amma, an early school pickup, and a delivery code. Below, one line says Everything else, 142." width="390" height="800" loading="lazy"><div><p class="num">01</p><h3>Three alerts on top, the rest in one line</h3><p>Favourites, anything with a time today, and one-time codes rise to "Needs you". Everything else folds into a single line that opens with a tap and waits for the 6 PM digest.</p><p class="why">The key call was to fold alerts and never hide them. People stop trusting a filter the day it hides something they needed.</p></div></div>
+  <div class="feat"><img src="assets/screens/02-why.jpg" alt="A sheet titled Why this is in Needs you, listing: mentions a time today, you usually open it within 5 minutes, and sorted on your iPhone." width="390" height="800" loading="lazy"><div><p class="num">02</p><h3>Every alert can tell you why</h3><p>Tap the small "why" under an alert to see the reasons in plain words. If it got it wrong, one tap moves the alert to the digest and teaches the sorting for next time.</p><p class="why">When people can read the reason, they can decide if they agree with it.</p></div></div>
+  <div class="feat"><img src="assets/screens/03-summary.jpg" alt="An AI summary of 38 school group messages in three lines. The first line is open to show the two messages it came from. The third line is marked Not sure, check this." width="390" height="800" loading="lazy"><div><p class="num">03</p><h3>AI summaries with receipts</h3><p>38 messages become three lines. Each line shows how many messages it came from, and a tap shows them with the exact words marked. When messages disagree, the line says "Not sure, check this" and doesn't pick a side.</p><p class="why">This is the hero screen. When people can check a summary in one tap, they can start to trust it again.</p></div></div>
+  <div class="feat"><img src="assets/screens/04-quieten.jpg" alt="A sheet over the Lock Screen: DealsDaily sent 86 today, with options Fewer like this, Digest only, Mute for today and Turn off." width="390" height="800" loading="lazy"><div><p class="num">04</p><h3>Quieten it where it bothers you</h3><p>Long-press any noisy alert. The sheet says how many it sent today, then offers four plain choices: fewer like this, digest only, mute for today, or turn off.</p><p class="why">People notice the noise on the Lock Screen, so that's where the fix should be.</p></div></div>
+  <div class="feat"><img src="assets/screens/05-digest.jpg" alt="Your 6 PM digest: 142 notifications from 9 apps, one line per app, with Clear all and See your week buttons." width="390" height="800" loading="lazy"><div><p class="num">05</p><h3>One calm digest, at a time you pick</h3><p>One line per app, with a count. The school group gets its AI summary, and the bank says both payments were ones you expected. Clear it all in one tap.</p><p class="why">Once the digest is clear, Meera knows she hasn't missed anything.</p></div></div>
+  <div class="feat"><img src="assets/screens/06-week.jpg" alt="This week: 1,040 notifications arrived and 31 needed you. Bars show the noisiest sources, each with a one-tap suggestion." width="390" height="800" loading="lazy"><div><p class="num">06</p><h3>A weekly look-back with one-tap fixes</h3><p>1,040 arrived. 31 needed you. The three noisiest sources each come with one suggestion, and nothing changes until you tap.</p><p class="why">Seeing the number is often enough to make someone act.</p></div></div>
+</section>
+
+<section class="sec" id="built" aria-labelledby="built-h">
+  <p class="kicker">The build</p>
+  <h2 class="st" id="built-h">A coded, phone-first prototype that follows Apple's public design guidelines.</h2>
+  <p class="lead">System fonts, grouped lists, bottom sheets and system colours, built from the public Human Interface Guidelines. The Lock Screen keeps its frosted cards but makes them more solid, so text stays easy to read. Sheets slide up, the digest folds away, and the weekly bars fill in. All motion stops if your phone is set to reduce motion.</p>
+  <div class="shots">
+    <figure><img src="assets/screens/01-needs-you.jpg" alt="" loading="lazy"><figcaption>Needs you</figcaption></figure>
+    <figure><img src="assets/screens/02-why.jpg" alt="" loading="lazy"><figcaption>Why</figcaption></figure>
+    <figure><img src="assets/screens/03-summary.jpg" alt="" loading="lazy"><figcaption>Summary</figcaption></figure>
+    <figure><img src="assets/screens/04-quieten.jpg" alt="" loading="lazy"><figcaption>Quieten</figcaption></figure>
+    <figure><img src="assets/screens/05-digest.jpg" alt="" loading="lazy"><figcaption>Digest</figcaption></figure>
+    <figure><img src="assets/screens/06-week.jpg" alt="" loading="lazy"><figcaption>This week</figcaption></figure>
+  </div>
+</section>
+
+<section class="sec" id="process" aria-labelledby="process-h">
+  <p class="kicker">The process</p>
+  <h2 class="st" id="process-h">From user complaints to a working prototype, one decision at a time.</h2>
+  <div class="steps">
+    <div><b>Research</b><p>I read user complaints and reviews on five iPhone pain points: notifications, iCloud storage, readability, Screen Time and subscriptions.</p></div>
+    <div><b>Problem</b><p>I picked notifications. They affect almost everyone, and trust in AI summaries is a very current problem.</p></div>
+    <div><b>Wireframes</b><p>Six low-fi phone screens, from the Lock Screen to the weekly look-back.</p></div>
+    <div><b>Prototype</b><p>Plain HTML, CSS and JavaScript in the style of the public design guidelines. No Apple assets.</p></div>
+  </div>
+  <p class="ai">AI-assisted research and prototyping. I framed the problem, made the design calls and reviewed every screen.</p>
+  <details><summary>See the wireframes</summary><img class="wide" src="assets/wireframes.jpg" alt="Greyscale wireframes of six phone screens" loading="lazy"></details>
+</section>
+
+<section class="sec" id="next" aria-labelledby="next-h">
+  <p class="kicker">What's next?</p>
+  <h2 class="st" id="next-h">What I'd test next, and what I'd build.</h2>
+  <div class="grid2">
+    <div class="card"><h3>Test</h3><ul><li>Time to spot the one important alert on a busy Lock Screen</li><li>Share of people who keep summaries on after a week</li><li>Alerts shown per day, against alerts people say they missed</li></ul></div>
+    <div class="card"><h3>Build</h3><ul><li>The same "Needs you" logic on the watch</li><li>Shared family rules, so a parent's alerts always get through</li><li>Receipts for summaries in mail and calls, not just messages</li></ul></div>
+  </div>
+</section>
+</div>
+</main>
+
+<footer id="contact"><div class="wrap">
+  <p class="closing">Building design solutions to real-world problems.</p>
+  <p style="margin:-12px 0 24px;color:rgba(250,247,242,.8)">I don't design screens. I translate experiences.</p>
+  <div class="links"><a href="mailto:samvijkum@gmail.com">Let's talk</a><a href="https://www.linkedin.com/in/callmesam" rel="noopener">LinkedIn</a><a href="assets/Samir_Vijay_Kumar_Resume.pdf">Resume</a><a href="https://samir-vijay-kumar.github.io/pause-before-you-pay/">Also see: Pause Before You Pay</a></div>
+  <small>Designed and built by Samir Vijay Kumar.</small>
+  <small>© 2026 Samir Vijay Kumar. All rights reserved.</small>
+  <small>Unofficial concept. Not affiliated with or endorsed by Apple. iPhone is a trademark of Apple Inc., named here only to describe the concept.</small>
+</div></footer>
+<script>
+(function(){var f=document.getElementById("proto");
+document.querySelectorAll("[data-step]").forEach(function(b){b.addEventListener("click",function(){
+  document.querySelectorAll(".tour ol button").forEach(function(x){x.removeAttribute("aria-current")});
+  if(b.closest("ol"))b.setAttribute("aria-current","true");
+  try{f.contentWindow.postMessage({owm:"go",step:+b.dataset.step},location.origin)}catch(e){}})});
+})();
+</script>
+</body>
+</html>
